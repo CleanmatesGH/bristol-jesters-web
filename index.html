@@ -48,7 +48,7 @@
   "email": "hello@bristoljesters.co.uk",
   "foundingDate": "2026",
   "location": {"@type": "Place", "name": "Bristol", "address": {"@type": "PostalAddress", "addressLocality": "Bristol", "addressCountry": "GB"}},
-  "memberOf": {"@type": "SportsOrganization", "name": "Bristol & District Volleyball Association", "url": "https://badva.org.uk/"},
+  "memberOf": [{"@type": "SportsOrganization", "name": "Bristol & District Volleyball Association", "url": "https://badva.org.uk/"}, {"@type": "SportsOrganization", "name": "Volleyball England", "url": "https://www.volleyballengland.org/"}],
   "sponsor": {"@type": "Organization", "name": "Hop Union Brewery", "url": "https://www.hopunionbrewery.co.uk/"},
   "sameAs": ["https://www.instagram.com/bristoljestersvc/"]
 }
@@ -281,14 +281,19 @@ a.partner:hover{background:rgba(20,17,19,.9)}
 
 /* footer */
 footer{border-top:1px solid var(--hair);padding-block:56px calc(48px + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 48px;align-items:center}
-footer img{width:84px;height:auto}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px 48px;align-items:center}
+footer .f-left{display:flex;align-items:center;gap:28px;min-width:0}
+footer .f-left img{width:84px;height:auto;flex:none}
+footer .affil{display:grid;justify-items:center;gap:10px}
+footer .affil span{font:600 11px/1 var(--f-head);letter-spacing:.26em;text-transform:uppercase;color:var(--grey)}
+footer .affil img{width:150px;height:auto}
+footer .credits{justify-self:end;text-align:right}
 footer .links{display:flex;flex-wrap:wrap;gap:10px 32px;font:600 15px/1 var(--f-head);letter-spacing:.2em;text-transform:uppercase;min-width:0}
 footer .links a{text-decoration:none;color:var(--white);overflow-wrap:anywhere}
 footer .links a:hover{color:var(--plum-lt)}
 footer small{color:var(--grey);font-size:13px;letter-spacing:.06em;line-height:1.7}
 .credits{display:flex;flex-direction:column}
-@media (max-width:700px){footer .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;gap:24px}footer .links{justify-content:center}}
+@media (max-width:900px){footer .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;gap:28px}footer .f-left{flex-direction:column;gap:20px}footer .links{justify-content:center}footer .credits{justify-self:center;text-align:center}}
 </style>
 </head>
 <body>
@@ -369,11 +374,14 @@ footer small{color:var(--grey);font-size:13px;letter-spacing:.06em;line-height:1
 </main>
 
 <footer id="contact"><div class="wrap">
-  <img src="assets/jesters-logo-sm.png" alt="Bristol Jesters" width="120" height="118">
-  <div class="links">
-    <a class="mail" href="#"></a>
-    <a class="ig" href="#" target="_blank" rel="noopener"></a>
+  <div class="f-left">
+    <img src="assets/jesters-logo-sm.png" alt="Bristol Jesters" width="120" height="118">
+    <div class="links">
+      <a class="mail" href="#"></a>
+      <a class="ig" href="#" target="_blank" rel="noopener"></a>
+    </div>
   </div>
+  <div class="affil"><span>Affiliated to</span><img src="assets/volleyball-england.png" alt="Volleyball England" width="480" height="181"></div>
   <small class="credits"><span>© 2026 Bristol Jesters Volleyball Club</span><span>Logo by <a href="https://www.instagram.com/bennettmadeit/" target="_blank" rel="noopener">@bennettmadeit</a></span><span>Website developed by <a href="https://www.fluxdevelopments.co.uk" target="_blank" rel="noopener">Flux Developments</a></span></small>
 </div></footer>
 
